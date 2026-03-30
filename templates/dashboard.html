@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkAI | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2">
+</head>
+<body class="dashboard-body">
+    <div class="sidebar">
+        <div class="logo">Park<span>AI</span></div>
+        <nav class="side-nav">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/dashboard" class="nav-item active">Dashboard</a>
+            <a href="#" class="nav-item">Analytics</a>
+            <a href="#" class="nav-item">Zones</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <h2>Live Operations</h2>
+            <div class="status-indicator">
+                <span class="dot pulse"></span> Live Data Feed
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- KPIs -->
+            <div class="card kpi-card">
+                <h4>Total Spots</h4>
+                <div class="kpi-value" id="kpi-total">--</div>
+            </div>
+            <div class="card kpi-card">
+                <h4>Available Now</h4>
+                <div class="kpi-value highlight" id="kpi-available">--</div>
+            </div>
+            <div class="card kpi-card">
+                <h4>System Occupancy</h4>
+                <div class="kpi-value" id="kpi-occupancy">--%</div>
+            </div>
+
+            <!-- Heatmap/Map -->
+            <div class="card map-card span-2">
+                <div class="card-header">
+                    <h4>Zone Map & Clustering</h4>
+                </div>
+                <div id="parkingMap"></div>
+            </div>
+
+            <!-- Recommendation Engine -->
+            <div class="card action-card">
+                <div class="card-header">
+                    <h4>Spot Recommendation</h4>
+                </div>
+                <div class="rec-form">
+                    <p class="form-desc">Simulate a user query</p>
+                    <input type="text" id="rec-lat" placeholder="Latitude (e.g. 31.32)" value="31.3260">
+                    <input type="text" id="rec-lon" placeholder="Longitude (e.g. 75.57)" value="75.5760">
+                    <button id="btn-recommend" class="btn-primary full-width">Find Parking</button>
+                </div>
+                <div id="rec-results" class="rec-results"></div>
+            </div>
+
+            <!-- Charts -->
+            <div class="card chart-card span-3">
+                <div class="card-header">
+                    <h4>Hourly Occupancy Trend by Zone</h4>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=2"></script>
+</body>
+</html>

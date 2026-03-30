@@ -1,0 +1,18 @@
+--- SMART PARKING AI - EVALUATION REPORT ---
+
+1. Random Forest Regressor
+   - MAE  : 10.42 spots
+   - RMSE : 13.89 spots
+   - R2   : 0.6810
+
+2. Gradient Boosting Regressor
+   - MAE  : 10.22 spots
+   - RMSE : 13.70 spots
+   - R2   : 0.6900
+
+3. Feature Importance (Top 5)
+   - capacity       : 0.3981
+   - hour           : 0.1926
+   - zone_Model Town: 0.0823
+   - zone_Bus Stand Area: 0.0633
+   - day_of_week    : 0.0441

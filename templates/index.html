@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkAI | Smart Parking Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-body">
+    <div class="landing-container">
+        <header class="navbar">
+            <div class="logo">Park<span>AI</span></div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard" class="btn-primary">Launch Dashboard</a>
+            </nav>
+        </header>
+
+        <main class="hero">
+            <div class="hero-content">
+                <h1>Intelligent Urban Mobility</h1>
+                <p>Optimize parking operations with our ML-driven platform. Real-time availability prediction, clustering analytics, and smart recommendations.</p>
+                <div class="hero-actions">
+                    <a href="/dashboard" class="btn-primary lg">Access Dashboard</a>
+                    <a href="#features" class="btn-secondary lg">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glow-orb"></div>
+                <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Smart City Parking" class="hero-image">
+            </div>
+        </main>
+
+        <section id="features" class="features-grid">
+            <div class="feature-card">
+                <h3>Predictive Analytics</h3>
+                <p>Anticipate parking demand using Random Forest regression models.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Spatial Clustering</h3>
+                <p>Identify high-traffic zones using KMeans spatial segmentation.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Smart Routing</h3>
+                <p>Recommend optimal parking spots based on availability and distance.</p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
